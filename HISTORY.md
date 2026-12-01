@@ -21,7 +21,8 @@ equator is a wave.
 | 30 Nov | 1.44540445 | exact fractions on the sealed data | cheaper correction columns |
 | 30 Nov | 1.4451776 | float | shapes polished against the final ratio; a much sharper filter |
 | 1 Dec | 1.4451783 | certified, three verifiers | that mixture, enclosed rigorously up to degree 801 |
-| 1 Dec | **1.4451526** | certified, two verifiers | more waves on each boundary: the window is cancelled, not paid for |
+| 1 Dec | 1.4451526 | certified, three verifiers | more waves on each boundary: the window is cancelled, not paid for |
+| 1 Dec | **1.4451349** | certified, three verifiers | the window cancelled up to degree 801, and a sharper kernel that then costs almost nothing |
 
 For scale: the peer-reviewed upper bound is 1.4546 (Designolle et al., 2023), and the best lower bound we know of
 is 1.4397.
@@ -110,20 +111,53 @@ done in double precision with an a-priori error bound.
   A plain minimum-norm Gauss–Newton step was ill-conditioned (condition number 1e19) and crawled. What worked: a
   damped step towards the constraints plus ascent of the dipole coefficient inside their kernel, accepting a step
   only if the bound itself goes down. Not predicted: the extra waves also raise the dipole coefficient (1/c₁ from
-  1.4451324 to 1.4451235). Result: **K_G(3) ≤ 1.4451526, certified** (two verifiers; all 401
-  intervals intersect).
+  1.4451324 to 1.4451235). Result: **K_G(3) ≤ 1.4451526, certified** (two verifiers, and a
+  third later that day; all 401 intervals intersect).
+- **A sharper kernel, almost for free.** Seven more steps, now choosing each step by the linearised bound itself
+  (an L1 problem inside a trust region; a plain damped step made the bound worse even in the linear model),
+  cancelled the window up to degree 801. Evaluating that mixture up to degree 1201 showed that the degrees above
+  801 are small without having been asked for, so a kernel of degree 1202 (m′ = 601) pays for itself: its price
+  drops from 1.8e-5 to 8.0e-6 and the window costs 8.3e-7. We had predicted that cancelling up to 1201 would be
+  needed; it was not. **K_G(3) ≤ 1.4451349, certified** (three verifiers; all 601 intervals intersect). The
+  best kernel degree for this mixture is higher still; that run is for another day.
 
 ## K_G(4)
 
 | date | K_G(4) ≤ | status | mixture |
 |---|---|---|---|
-| by 23 Nov | 1.52615079 | sealed | ours |
+| by 23 Nov | 1.52615079 | sealed | ours: answers that depend on two of the four coordinates |
 | 30 Nov – 1 Dec | 1.5197443 | certified, three verifiers | the public mixture of the first test, with the window theorem |
+| 1 Dec | **1.5196642** | certified, three verifiers | ours: hemispheres of S³ whose equatorial sphere is waved |
 
-Our own construction for K_G(4) uses answers that depend on two of the four coordinates only, and its limit is
-near 1.523. A richer one, the analogue of the waves used for K_G(3), is in progress. Tried on 1 December and
-closed in minutes: lifting the K_G(3) mixture to the sphere S³ by a product with a ±1 profile in the fourth
-coordinate. The best factor is 0.919; 0.950 was needed. This repository states no result for K_G(4).
+For scale: the peer-reviewed upper bound is π/2 ≈ 1.5708 (Krivine, 1979), the best public number we know of is
+1.520662686665 (J. Butler's repository), and the best lower bound we know of is 1.48579.
+
+Our construction of November could not get there: its limit is near 1.523. On 1 December we looked for the
+analogue, on the sphere S³, of the waves used for K_G(3).
+
+- *Tried and closed in minutes:* lifting the K_G(3) mixture to S³ by a product with a ±1 profile in the fourth
+  coordinate. The best factor is 0.919; 0.950 was needed.
+- *Tried and failed:* hemispheres of S³ whose boundary is cut into bands of latitude, each band with its own
+  wave, started at random. We had predicted 1/c₁ below 1.50. We got 1.55 to 1.58, with the optimiser stuck.
+- **What worked: reading the K_G(3) optimum before searching.** In that mixture the two sides of a pair have
+  the same amplitude at every frequency, almost everything sits in frequencies 3 and 5, and the dominant
+  pattern is "the second side is the first with the sign of frequency 3 reversed". The analogue on S³: the
+  boundary is χ = π/2 + q(ω), with q a combination of spherical harmonics of degree 3, 5 and 7 on the equatorial
+  2-sphere, and the second side has the sign of the degree-3 part reversed. Started that way, with the weights
+  from a linear programme and the polishing step used for K_G(3), cancelling the degrees up to 21 gave
+  1/c₁ = 1.5212 at the start and 1.5196606 after polishing; cancelling up to 41 then gave 1.5191656. For that
+  last step we had predicted 1.5197 to 1.5205: wrong on the good side, and for the same reason as in K_G(3)
+  (cancelling the window also raises the dipole).
+- Evaluated in floating point up to degree 321, with m′ = 161, that mixture gave 1.519664. We had given a 25%
+  chance of passing 1.5197443 that day.
+- **Rigour.** The method of the K_G(3) verifier does not carry over as it is: the averages are now over a
+  2-sphere, not a circle. Three programs were written for it, by three authors without sight of each other's
+  code or numbers (see `README.md`). All 161 triples of intervals intersect.
+  **K_G(4) ≤ 1.5196642, certified.** The proof is `d4/PROOF-d4.md`.
+- The verifiers also caught two errors of ours, neither of them part of the certificate: a wrong figure for
+  the largest |q| in the request we sent them (0.975 instead of 0.483; it came from pairs of zero weight in a
+  working file), and floating-point values that were wrong by up to 8.5e-10 at degrees 251 to 321 (too few
+  quadrature nodes).
 
 ## Lower bounds
 

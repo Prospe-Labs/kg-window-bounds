@@ -1,0 +1,4 @@
+Boundary addition bound (upper rational): 263139514546229887/288230376151711744
+All 508 model coefficients were also checked on the 2^-60 grid.
+Horner, powers, DFT, weights, contractions and pair-product budgets passed.
+Checked all 512 supported odd degrees and DFT depths 1 through 18.

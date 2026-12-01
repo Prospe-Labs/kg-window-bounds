@@ -1,0 +1,8 @@
+degrees compared (odd, 1 to 321): 161
+pairs of intervals that intersect: 161
+intervals of the second enclosure inside those of the certificate: 161
+largest radius, certificate: 4.782e-10
+largest radius, second enclosure: 9.257e-13
+window index m' = 161, eta = 561/1000
+bound from the certificate intervals:      K_G(4) <= 1.5196641674492
+bound from the second enclosure intervals: K_G(4) <= 1.5196641419977

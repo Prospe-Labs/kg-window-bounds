@@ -1,7 +1,9 @@
-# A window bound for the Grothendieck constant K_G(3): statement and proof
+# Window bounds for the Grothendieck constants K_G(3) and K_G(4): statement and proof
 
-Notation is fixed in sections 1–2, the two lemmas are in section 3, the theorem in section 4. Section 5 defines the
-mixture we use and proves, step by step, what the verifier in `verify/` establishes about it.
+Notation is fixed in sections 1–2, the two lemmas are in section 3, the theorem in section 4; these hold for
+d = 3 and d = 4. Section 5 defines the mixture we use for K_G(3) and proves, step by step, what the verifier in
+`verify/` establishes about it. The mixture for K_G(4) and its verification are in `d4/PROOF-d4.md`, which uses
+sections 1–4 of this file.
 
 ## 1. Setting
 
@@ -96,7 +98,7 @@ The theorem needs: (a) odd ±1-valued functions and admissible weights; (b) a lo
 for |c_n|, n odd, 3 ≤ n ≤ 2N − 3; (d) a lower bound for t*; (e) upper bounds for |μ_n| (or nothing, with |μ_n| ≤ 1);
 (f) 561/1000 ≤ η_K. Here d = 3 and N = m′ + 1.
 
-### 5.1 The model (`model/J8a.json`)
+### 5.1 The model (`model/J8b.json`)
 
 θ is the polar angle and φ the longitude on S². A *side* is given by rational numbers A_k, B_k, for k in a finite
 set of odd positive integers:
@@ -171,7 +173,7 @@ contour by ∓ia gives |ĝ_k| ≤ e^(2sQ) e^(−|k|a) for its Fourier coefficien
 
 Since |Im cos(k(φ + iy))| = |sin kφ · sinh ky| ≤ sinh(k|y|), and likewise for the sine, Q = max over the sides of
 Σ_k (|A_k| + |B_k|) sinh(ka) is admissible. The verifier takes a = 1/50, bounds Q from above with exact fractions
-(0.3385 for this model) and checks 2SQ + L/50 − N/50 ≤ −100 with S = (L+1)/2. So for all s ≤ S and m ≤ L the
+(0.3387 for this model) and checks 2SQ + L/50 − N/50 ≤ −100 with S = (L+1)/2. So for all s ≤ S and m ≤ L the
 aliasing error is at most 2.0002 · e^(−100) < 2.0002 · 2^(−144) (N ≥ 16384 gives 1/(1 − e^(−N/50)) < 1.0001).
 
 Half of the nodes are enough: with E_j = e^(2i q(φ_j)), E_(j+N/2) = conj(E_j) and e^(−imφ_(j+N/2)) = (−1)^m e^(−imφ_j),
@@ -183,7 +185,7 @@ u = 2^(−53) and γ_n = nu/(1 − nu). We use the standard model of binary64 ar
 |δ| ≤ u; a product of two complex numbers has relative error at most √2 γ_2 < 3u; a dot product of length n
 satisfies |fl(Σ x_i y_i) − Σ x_i y_i| ≤ γ_n Σ |x_i| |y_i| in any order of evaluation, with or without fused
 multiply-add (Higham, *Accuracy and Stability of Numerical Algorithms*, ch. 3). Below, a tilde marks a computed
-binary64 value, and L = 801, S = 401, N = 32768.
+binary64 value, and L = 1201, S = 601, N = 32768.
 
 1. **Roots of unity.** cos(2πk/N) and sin(2πk/N), for all k, as intervals with integer endpoints (fixed point,
    200 bits): from the angle π/2 by the half-angle formulas, with integer square roots rounded outwards, then by
@@ -221,8 +223,8 @@ binary64 value, and L = 801, S = 401, N = 32768.
 
 Every bound above is itself evaluated in binary64. The factors 1.000001, 1.0001, 1.001, 1.01 and 1.5 absorb the
 rounding of those evaluations (each is a sum of fewer than 10^4 non-negative terms, relative error below 10^(−11))
-and the second-order terms that were dropped. The result is, for each odd l ≤ 801, a centre c̃_l and a bound
-E_l with |c_l − c̃_l| ≤ E_l; the largest E_l is 1.1e-13. This gives (b) and (c).
+and the second-order terms that were dropped. The result is, for each odd l ≤ 1201, a centre c̃_l and a bound
+E_l with |c_l − c̃_l| ≤ E_l; the largest E_l is 1.4e-13. This gives (b) and (c).
 
 Control, not part of the proof: the plain hemisphere (q = 0), whose coefficients are known in closed form, is run
 through the same code as an extra side; the largest deviation is 4.9e-17.
@@ -241,22 +243,27 @@ through the same code as an extra side; the largest deviation is 4.9e-17.
 
 | m′ | c_1 ≥ | t* ≥ | Γ ≤ | bound |
 |---|---|---|---|---|
-| 301 | 0.69198240406716 | 0.99996840024458 | 1.14158e-6 | K_G(3) ≤ 1.4451707680540886 |
-| 351 | 0.69198240406716 | 0.99997672889832 | 1.60492e-6 | K_G(3) ≤ 1.4451594010392301 |
-| 401 | 0.69198240406716 | 0.99998215141149 | 2.28715e-6 | **K_G(3) ≤ 1.4451525504379271** |
+| 501 | 0.69198302540793 | 0.99998854845569 | 3.2885e-7 | K_G(3) ≤ 1.4451391779942581 |
+| 551 | 0.69198302540793 | 0.99999052734341 | 5.5457e-7 | K_G(3) ≤ 1.4451366444018709 |
+| 601 | 0.69198302540793 | 0.99999203432866 | 8.3354e-7 | **K_G(3) ≤ 1.4451348697207545** |
 
-With |μ_n| ≤ 1 instead of the multipliers (item (e) not needed): K_G(3) ≤ 1.4451730239794299 for m′ = 401.
-All rows come from one run of `smooth.py` up to degree 801; the outputs are in `results/`.
+With |μ_n| ≤ 1 instead of the multipliers (item (e) not needed): K_G(3) ≤ 1.4451458146068430 for m′ = 601.
+All rows come from one run of `smooth.py` up to degree 1201; the outputs are in `results/`.
 
-### 5.7 A second enclosure
+### 5.7 A second and a third enclosure
 
-A second program, written by a different agent who saw neither this one nor its numbers, enclosed the same 401
+A second program, written by a different agent who saw neither this one nor its numbers, enclosed the same 601
 coefficients of the same file. It also uses the trapezoid rule in longitude; the Fourier coefficients along the
 meridians come from a rotation of the pole and a fast transform, and it has its own error analysis. (`smooth.py`
-was written after reading a description of that method.) Its intervals are in `results/second-enclosure.json`. All 401 pairs of
-intervals intersect; ours (radius at most 1.1e-13) lie inside the others (radius at most 9.9e-12); none of the 400
-intervals for n ≥ 3 contains zero. With those intervals in place of ours the bound for m′ = 401 is 1.4451525539695.
+was written after reading a description of that method.) Its intervals are in `results/second-enclosure.json`. All 601 pairs of
+intervals intersect; ours (radius at most 1.4e-13) lie inside the others (radius at most 9.9e-12); none of our 600
+intervals for n ≥ 3 contains zero. With those intervals in place of ours the bound for m′ = 601 is 1.4451348750108.
 `results/cross-check.txt` is the output of `verify/cross_check.py`.
+
+A third program, by a third agent who saw neither of the other two nor their numbers, enclosed the same 601
+coefficients with exact integers for the harmonics and ball arithmetic (radius at most 2.0e-13). All 601 of its
+intervals intersect ours and those of the second program; ours lie inside them, and they lie inside those of the
+second program. With them the bound for m′ = 601 is 1.4451348697459. Its intervals are not in this repository.
 
 ## 6. What is whose
 

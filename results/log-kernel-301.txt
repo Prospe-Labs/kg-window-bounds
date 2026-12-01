@@ -1,1 +1,0 @@
-m' = 301: t* in [0.99996840024458256, ...] (width 2^-1798); Sturm counts [1, 0]; largest width of the mu: 2^-1018; 1.0s

@@ -1,9 +1,9 @@
-model sha256 recorded in the second enclosure: 51047d56697bfb931490bb4fb49566fcce098d7c71f5aca8422f09750c4fdd37
-degrees: 401 (odd, 1 to 801)
-pairs of intervals that intersect: 401 of 401
-ours inside the second: 401 of 401
-largest distance between centres: 2.22e-16
-ours: largest radius 1.080e-13; intervals for l >= 3 that contain zero: 0
-ours: bound for m' = 401 from these intervals: K_G(3) <= 1.4451525504380
-second: largest radius 9.844e-12; intervals for l >= 3 that contain zero: 0
-second: bound for m' = 401 from these intervals: K_G(3) <= 1.4451525539695
+model sha256 recorded in the second enclosure: 9e17bd3dbb78a0edf2820e2aad7f202b7c7d316a6ab0e5685ac72fb4409ae908
+degrees: 601 (odd, 1 to 1201)
+pairs of intervals that intersect: 601 of 601
+ours inside the second: 601 of 601
+largest distance between centres: 1.11e-16
+ours: largest radius 1.388e-13; intervals for l >= 3 that contain zero: 0
+ours: bound for m' = 601 from these intervals: K_G(3) <= 1.4451348697208
+second: largest radius 9.844e-12; intervals for l >= 3 that contain zero: 19
+second: bound for m' = 601 from these intervals: K_G(3) <= 1.4451348750108
