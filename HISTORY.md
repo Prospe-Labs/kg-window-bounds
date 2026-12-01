@@ -1,0 +1,132 @@
+# History of this work
+
+The lab record of our work on upper bounds for the Grothendieck constants K_G(3) and K_G(4), from the first day to
+today, including what did not work. Dates and times are UTC, 2026.
+
+Every number carries its status:
+
+- *float*: floating point, no error control;
+- *sealed*: rigorous enclosures, checked inside the lab, not published at the time;
+- *certified*: rigorous enclosures and at least two independent verifiers, written separately (see `README.md`).
+
+## The bound on K_G(3), step by step
+
+Every line is our own construction: a mixture of pairs of ±1 functions on the sphere, each a hemisphere whose
+equator is a wave.
+
+| date | K_G(3) ≤ | status | what changed |
+|---|---|---|---|
+| 16 Nov | 1.44575188 | sealed | first note: the construction, with a smoothing filter and correction columns |
+| 17 Nov | 1.44549997 | sealed | 31 pairs, filter of degree 401 |
+| 30 Nov | 1.44540445 | exact fractions on the sealed data | cheaper correction columns |
+| 30 Nov | 1.4451776 | float | shapes polished against the final ratio; a much sharper filter |
+| 1 Dec | 1.4451783 | certified, three verifiers | that mixture, enclosed rigorously up to degree 801 |
+| 1 Dec | **1.4451526** | certified, two verifiers | more waves on each boundary: the window is cancelled, not paid for |
+
+For scale: the peer-reviewed upper bound is 1.4546 (Designolle et al., 2023), and the best lower bound we know of
+is 1.4397.
+
+## 14–17 November: the construction
+
+We began on 14 November, on a question put to us by a university mathematician, who also reviewed our first note.
+
+- The construction: a mixture of pairs of ±1 functions on the sphere whose boundaries are hemispheres with a wavy
+  equator (odd frequencies only, so each function is odd), smoothed by a filter, with interval arithmetic
+  throughout. No polyhedra and no Frank–Wolfe step.
+- It already had the two pieces that matter later: the smoothing filter, and a "window" of harmonics that the
+  mixture does not cancel, paid for with correction columns.
+- Sealed values, in order: 1.44899916, 1.44575188 (the value in the 16-page note of 16 November), 1.44560296,
+  1.44551631, 1.44551540 and, on 17 November, **1.44549997**.
+- Raising the filter degree from 201 to 301 gained 8.7e-5, from 301 to 401 only 1.5e-5, and degree 501 came out
+  worse, so the chain stopped at 401. Why it got worse only became clear on 30 November.
+- K_G(4), in the same days: on the sphere S³ we used answers that depend on two of the four coordinates only, a
+  disc cut into polar cells, where every integral is a finite exact sum. With the same filter and window:
+  K_G(4) ≤ **1.52615079** (sealed; recomputed independently in double precision on 23 November).
+
+## 30 November: three findings on our own model
+
+Asked whether the bound could go further, we went back to the sealed model. Everything in this list is float.
+
+- **Cheaper columns.** The harmonics that the mixture does not cancel are paid for with "pure" columns. Ours had
+  efficiency 0.157 to 0.210. Krivine's construction gives 0.561 at every degree (Lemma 2 of `PROOF.md`). With the
+  sealed data and exact fractions this alone gives 1.44540445, with no new run.
+- **Polishing the shapes** against the final ratio instead of against the cancellations: 1.4452587, then 1.4452453.
+- **Sharper filters.** Degree 501 had been worse on 17 November because the columns were expensive. With cheap
+  columns a sharper filter pays: 1.4452067 (degree 601), 1.4452007 (degree 801). Two more polishing cycles for the
+  sharper filter: 1.4451927, then **1.4451776**.
+
+What did not work that day:
+
+- Re-pairing and rotating the two sides to shrink the tail: gain 1.5e-6. We had predicted 1e-5 to 1e-4.
+- Free-form shapes on cells at degree 81: the dual was unstable and the run did not converge.
+- Charging the true norm of the filter instead of the integral of its modulus: the difference is 0.1%.
+- In the polishing, a linear step made the bound worse on full verification (by 6.4e-5), and a minimum-norm Newton
+  step was ill-conditioned. What worked was regularised least squares inside the kernel of the constraints.
+- Two local methods said that re-choosing the filter gained nothing. A global method (a linear programme on
+  nodes) found the gain.
+
+**The window theorem (19:08).** The day's findings do not depend on our mixture. For any mixture of odd ±1
+functions: smooth it with a kernel of degree 2m′ and pay, with Krivine columns, for every odd harmonic up to
+degree 2m′ − 1 that the mixture does not cancel. No coefficient has to vanish exactly. Stated with the classical
+Szegő kernel in place of our signed filter it is simpler to certify and costs less than 1e-6. The proof is
+`PROOF.md`. A second derivation, done separately, reached the same statement and the same
+numbers, and corrected three points in the first:
+
+1. we had written that the bound tends to 1/c₁ as m′ grows; it does not: a larger m′ pays for a larger window, so
+   there is a best m′;
+2. do not rely on any coefficient being exactly zero: bound the residuals and pay for them too (cost 1e-14);
+3. a normalisation of the kernel.
+
+**First test, on public data.** Our polished mixture has smooth boundaries, and we judged that enclosing its
+coefficients rigorously up to degree 801 would be heavy interval work (wrong: see 1 December). A public repository
+(J. Butler; its bound 1.445316 was the best public number from 28 November to 1 December) has mixtures with
+piecewise-constant boundaries and rational thresholds, where every integral is exact, smoothed with the Szegő
+kernel. We tested the theorem on those two mixtures first: K_G(3) ≤ 1.4451686 and K_G(4) ≤ 1.5197443, each with at
+least two verifiers. The credit for those mixtures is his, and that is where we met the Szegő kernel.
+
+We had also written that a rigorous verifier in pure Python "would not fit in a night". Wrong by three orders of
+magnitude. Written from scratch that evening, it ran in under four minutes: only odd degrees matter, the
+recurrences have small integer coefficients, intervals are needed only in the tables, and the assembly can be
+done in double precision with an a-priori error bound.
+
+## 1 December: our own mixture, certified
+
+- **Enclosing a smooth model.** Three programs enclosed the 401 odd coefficients of our polished mixture up to
+  degree 801: (a) Fourier series along the meridians, obtained by rotating the pole, with the trapezoid rule in
+  longitude and an analyticity bound for its error; (b) Chebyshev interpolation in the height; (c) the outline of
+  (a) with other parts: exact integer recurrences in the degree instead of the rotation, direct sums instead of a
+  fast transform. (a) and (b) were written without sight of each other; (c) was written after reading (a). Every
+  pair of intervals intersects. Program (a) needs under a minute up to degree 401, so "heavy" was wrong again.
+  **K_G(3) ≤ 1.4451783, certified.**
+- Up to degree 1201 (one verifier) the same mixture gives at best 1.4451759. The mixture was the limit now, not
+  the kernel.
+- *Tried and dropped:* replacing each smooth boundary by a staircase of 1024 steps with dyadic thresholds, so that
+  every integral is exact. It can be certified (1.4452420, two programs), but the steps cost 3.6e-6 and an attempt
+  to win that back made the window worse.
+- **Cancelling the window instead of paying for it.** Of the 3.2e-5 between 1/c₁ and the bound, 1.8e-5 was the
+  kernel and 1.4e-5 the window: the degrees from 83 up, which the mixture had never been asked to cancel. We gave
+  each boundary more waves (odd frequencies up to 161 instead of 81) and asked the degrees up to 401 to vanish;
+  the rest of the window, up to degree 801, is still paid for and now costs 2.3e-6.
+  A plain minimum-norm Gauss–Newton step was ill-conditioned (condition number 1e19) and crawled. What worked: a
+  damped step towards the constraints plus ascent of the dipole coefficient inside their kernel, accepting a step
+  only if the bound itself goes down. Not predicted: the extra waves also raise the dipole coefficient (1/c₁ from
+  1.4451324 to 1.4451235). Result: **K_G(3) ≤ 1.4451526, certified** (two verifiers; all 401
+  intervals intersect).
+
+## K_G(4)
+
+| date | K_G(4) ≤ | status | mixture |
+|---|---|---|---|
+| by 23 Nov | 1.52615079 | sealed | ours |
+| 30 Nov – 1 Dec | 1.5197443 | certified, three verifiers | the public mixture of the first test, with the window theorem |
+
+Our own construction for K_G(4) uses answers that depend on two of the four coordinates only, and its limit is
+near 1.523. A richer one, the analogue of the waves used for K_G(3), is in progress. Tried on 1 December and
+closed in minutes: lifting the K_G(3) mixture to the sphere S³ by a product with a ±1 profile in the fourth
+coordinate. The best factor is 0.919; 0.950 was needed. This repository states no result for K_G(4).
+
+## Lower bounds
+
+We ran numerical searches and tried to turn their output into proofs. The relaxations we tried (triangle
+inequalities on all triples of points, with and without five-point inequalities; a Parseval-type bound) miss by
+1.6% and by 30%, which is far too much. We publish no lower-bound number.

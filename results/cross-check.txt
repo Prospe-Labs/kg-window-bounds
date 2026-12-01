@@ -1,0 +1,9 @@
+model sha256 recorded in the second enclosure: 51047d56697bfb931490bb4fb49566fcce098d7c71f5aca8422f09750c4fdd37
+degrees: 401 (odd, 1 to 801)
+pairs of intervals that intersect: 401 of 401
+ours inside the second: 401 of 401
+largest distance between centres: 2.22e-16
+ours: largest radius 1.080e-13; intervals for l >= 3 that contain zero: 0
+ours: bound for m' = 401 from these intervals: K_G(3) <= 1.4451525504380
+second: largest radius 9.844e-12; intervals for l >= 3 that contain zero: 0
+second: bound for m' = 401 from these intervals: K_G(3) <= 1.4451525539695
