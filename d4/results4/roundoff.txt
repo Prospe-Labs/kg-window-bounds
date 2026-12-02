@@ -1,4 +1,8 @@
-Boundary addition bound (upper rational): 263139514546229887/288230376151711744
-All 508 model coefficients were also checked on the 2^-60 grid.
+START UTC 2026-12-01T22:49:15.6766569Z
+Boundary addition bound (upper rational): 138516678026560615/144115188075855872
+All 797 model coefficients lie on the 2^-60 grid; all 16 addition bounds are below 3/2.
 Horner, powers, DFT, weights, contractions and pair-product budgets passed.
 Checked all 512 supported odd degrees and DFT depths 1 through 18.
+All 16 boundaries checked; 0.47929731 < maximum absolute boundary < 0.480949.
+Radial frequencies counted by side and grid size: [(2048, 2199), (4096, 2228), (8192, 85)]
+END UTC 2026-12-01T22:49:16.6326774Z exit 0

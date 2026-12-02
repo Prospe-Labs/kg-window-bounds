@@ -13,8 +13,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import roots4 as fx
+import window4
 
-G1_SHA256 = "87a1e6ba5e505f37a865364a43f5b1eb5ee6cc5087ab881af669b74045ec988a"
+G2_SHA256 = "91e2e00a18b1fb42a0e15eb48bc9962dcc5987eb8477fa979af2021d21478b77"
 ETA = Fraction(561, 1000)
 
 
@@ -67,14 +68,62 @@ def quotient(moments, t, mu):
     return gamma, (1+gamma) / (t[0]*moments[0][0])
 
 
+def absolute_interval(box):
+    lo, hi = box
+    return max(Fraction(0), lo, -hi), maxabs(box)
+
+
+def recipe_gap_lower(moments, competitor, best):
+    """Lower bound the difference with a common unknown moment at each degree."""
+    root, weights = competitor
+    best_root, best_weights = best
+    difference = 1/root[1] - 1/best_root[0]
+    for i in range(1, len(best_weights)):
+        weight_lo = weights[i][0] if i < len(weights) else 0
+        delta = weight_lo - best_weights[i][1]
+        lo, hi = absolute_interval(moments[i])
+        difference += delta * (lo if delta >= 0 else hi) / ETA
+    return difference / (moments[0][1] if difference >= 0 else moments[0][0])
+
+
+def compare_windows(moments):
+    """Use the same moment intervals for four independently constructed windows."""
+    pi = window4.pi_interval()
+    window4.eta_check(pi)
+    ceilings = {}
+    windows = {}
+    for index in (161, 201, 241, 281):
+        root, multipliers = window4.window(index, pi)
+        t = read_interval(root, window4.S)
+        mu = [read_interval(multipliers[n], window4.S) for n in range(1, 2*index, 2)]
+        other_t, other_mu = laurent(index)
+        for outer, inner in zip([t]+mu, [other_t]+other_mu, strict=True):
+            require(outer[0] <= inner[0] <= inner[1] <= outer[1], "Laurent enclosure mismatch")
+        _, primary_bound = quotient(moments[:index], t, mu)
+        _, other_bound = quotient(moments[:index], other_t, other_mu)
+        require(decimal_up(primary_bound) == decimal_up(other_bound), "decimal ceilings differ")
+        ceilings[index] = primary_bound
+        absolute = [absolute_interval(box) for box in mu]
+        windows[index] = (t, [(lo/t[1], hi/t[0]) for lo, hi in absolute])
+        print(f"Window {index}: {decimal_up(primary_bound)} (both ceilings)")
+    require(min(ceilings, key=ceilings.get) == 281, "window ordering changed")
+    print("Smallest of the four upper bounds at window:", 281)
+    for index in (161, 201, 241):
+        lower = recipe_gap_lower(moments, windows[index], windows[281])
+        require(lower > Fraction("0.000028219719"), "insufficient recipe gap")
+        units = lower * 10**12
+        whole = units.numerator // units.denominator
+        print(f"Recipe gap {index} minus 281, rounded down: {whole//10**12}.{whole%10**12:012d}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("certificate", nargs="?", type=Path, default=HERE/"results4"/"G1-321.json")
+    parser.add_argument("certificate", nargs="?", type=Path, default=HERE/"results4"/"G2-561.json")
     args = parser.parse_args()
-    model_bytes = (HERE/"model"/"G1.json").read_bytes()
+    model_bytes = (HERE/"model"/"G2.json").read_bytes()
     digest = sha256(model_bytes).hexdigest()
     data = json.loads(args.certificate.read_bytes())
-    require(digest == data["sha256"] == G1_SHA256, "model hash mismatch")
+    require(digest == data["sha256"] == G2_SHA256, "model hash mismatch")
     model = json.loads(model_bytes)
     weights = [Fraction(p["peso"]) for p in model["pares"]]
     require(len(weights) == 8 and min(weights) > 0 and sum(weights) == 1, "invalid mixture")
@@ -107,6 +156,8 @@ def main():
     print("Independent Laurent Gamma upper bound:", gamma2)
     print("Independent Laurent rational upper bound:", k2)
     print("Primary and Laurent decimal ceilings:", decimal_up(k1), decimal_up(k2))
+    if len(boxes) >= 281:
+        compare_windows(boxes)
 
 
 if __name__ == "__main__":

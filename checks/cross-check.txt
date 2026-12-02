@@ -1,0 +1,33 @@
+K_G(3), model J8b, odd degrees 1 to 1201, m' = 601
+  1 (verify/, results/)        degrees  601   largest radius 1.388e-13
+  2 (results/second-enclosure) degrees  601   largest radius 9.844e-12
+  3 (kg3-enclosure-3)          degrees  601   largest radius 1.966e-13
+  4 (ball arithmetic)          degrees  601   largest radius 1.615e-33
+  adaptive quadrature (c1, c3) degrees    2   largest radius 2.308e-24
+  1 (verify/, results/) x 2 (results/second-enclosure): intersect 601 of 601; first inside second 601; second inside first 0
+  1 (verify/, results/) x 3 (kg3-enclosure-3): intersect 601 of 601; first inside second 601; second inside first 0
+  1 (verify/, results/) x 4 (ball arithmetic): intersect 601 of 601; first inside second 0; second inside first 601
+  1 (verify/, results/) x adaptive quadrature (c1, c3): intersect 2 of 2; first inside second 0; second inside first 2
+  2 (results/second-enclosure) x 3 (kg3-enclosure-3): intersect 601 of 601; first inside second 0; second inside first 601
+  2 (results/second-enclosure) x 4 (ball arithmetic): intersect 601 of 601; first inside second 0; second inside first 601
+  2 (results/second-enclosure) x adaptive quadrature (c1, c3): intersect 2 of 2; first inside second 0; second inside first 2
+  3 (kg3-enclosure-3) x 4 (ball arithmetic): intersect 601 of 601; first inside second 0; second inside first 601
+  3 (kg3-enclosure-3) x adaptive quadrature (c1, c3): intersect 2 of 2; first inside second 0; second inside first 2
+  4 (ball arithmetic) x adaptive quadrature (c1, c3): intersect 2 of 2; first inside second 2; second inside first 0
+  bound from 1 (verify/, results/):       K_G(3) <= 1.4451348697208
+  bound from 2 (results/second-enclosure): K_G(3) <= 1.4451348750108
+  bound from 3 (kg3-enclosure-3):         K_G(3) <= 1.4451348697459
+  bound from 4 (ball arithmetic):         K_G(3) <= 1.4451348697189
+
+K_G(4), model G2, odd degrees 1 to 561, m' = 281
+  1 (d4/)                      degrees  281   largest radius 8.314e-10
+  2 (kg4-enclosure-2)          degrees  281   largest radius 1.495e-12
+  3 (kg4-enclosure-3)          degrees  281   largest radius 3.264e-14
+  1 (d4/) x 2 (kg4-enclosure-2): intersect 281 of 281; first inside second 0; second inside first 281
+  1 (d4/) x 3 (kg4-enclosure-3): intersect 281 of 281; first inside second 0; second inside first 281
+  2 (kg4-enclosure-2) x 3 (kg4-enclosure-3): intersect 281 of 281; first inside second 0; second inside first 281
+  bound from 1 (d4/):                     K_G(4) <= 1.5192662571892
+  bound from 2 (kg4-enclosure-2):         K_G(4) <= 1.5192661895615
+  bound from 3 (kg4-enclosure-3):         K_G(4) <= 1.5192661894675
+
+disjoint pairs of intervals in total: 0

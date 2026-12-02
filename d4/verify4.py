@@ -1,4 +1,4 @@
-"""Verify the Prospe Labs G1 upper bound for the real Grothendieck constant in dimension four.
+"""Verify the Prospe Labs G2 upper bound for the real Grothendieck constant in dimension four.
 
 Run python verify4.py --help for options. The wire format retains the original
 Portuguese model and certificate keys. See PROOF-d4.md for arithmetic assumptions.
@@ -22,7 +22,7 @@ import roots4
 import window4
 import numpy as np
 
-G1_SHA256 = "87a1e6ba5e505f37a865364a43f5b1eb5ee6cc5087ab881af669b74045ec988a"
+G2_SHA256 = "91e2e00a18b1fb42a0e15eb48bc9962dcc5987eb8477fa979af2021d21478b77"
 EPS = F(1, 2**53)
 
 
@@ -529,14 +529,14 @@ def emit(path, data):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--model", type=Path, default=HERE / "model" / "G1.json")
+    cli.add_argument("--model", type=Path, default=HERE / "model" / "G2.json")
     cli.add_argument(
         "--output",
         type=Path,
-        default=Path("G1-recomputed.json"),
+        default=Path("G2-recomputed.json"),
         help="new output file",
     )
-    cli.add_argument("--L", type=int, default=321, help="largest odd harmonic degree")
+    cli.add_argument("--L", type=int, default=561, help="largest odd harmonic degree")
     cli.add_argument("--m", type=int, help="window index (default: (L+1)/2)")
     cli.add_argument(
         "--bits-cubature",
@@ -558,7 +558,7 @@ def main():
     )
     start = perf_counter()
     digest, mass, pairs = model(args.model)
-    require(digest == G1_SHA256, "G1 SHA-256 mismatch")
+    require(digest == G2_SHA256, "G2 SHA-256 mismatch")
     require(mass == 1 and len(pairs) == 8, "expected eight pairs with total mass one")
     D = max((l for w, a, b in pairs for side in (a, b) for l, _, _ in side), default=1)
     tab = Tables(L, D)

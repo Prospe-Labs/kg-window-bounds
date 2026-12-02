@@ -195,6 +195,10 @@ binary64 value, and L = 1201, S = 601, N = 32768.
    from the Taylor polynomial of degree 63 at the midpoint of the interval for 2q, with integer truncations (at
    most 4 units of 2^(−200) per term), plus the width of the interval (cos and sin are 1-Lipschitz), plus the
    remainder 1.2^64/64! < 2^(−200) (asserted, together with |2q| < 1.2). The widths are asserted below 2^(−100).
+   "Asserted" means checked by the program, on its interval for 2q, at each of the nodes it uses. It is not
+   derived from a bound on q over the whole circle (the coefficients of the model only give |2q| ≤ 1.86). The
+   nodes are the only points where the computation evaluates q, so the check at the nodes is what the argument
+   needs.
    Ẽ_j is the correctly rounded midpoint, so |Ẽ_j − E_j| ≤ u + √2 · 2^(−100) < 1.5u =: e_E.
 3. **Powers.** p_s = fl(p_(s−1) · Ẽ_j). Since |E_j| = 1, by induction
    |p_s − E_j^s| ≤ s (e_E + 3u)(1 + e_E)^s (1 + 3u)^s ≤ 1.001 · s · (e_E + 3u) =: e_s for s ≤ S.
@@ -263,7 +267,14 @@ intervals for n ≥ 3 contains zero. With those intervals in place of ours the b
 A third program, by a third agent who saw neither of the other two nor their numbers, enclosed the same 601
 coefficients with exact integers for the harmonics and ball arithmetic (radius at most 2.0e-13). All 601 of its
 intervals intersect ours and those of the second program; ours lie inside them, and they lie inside those of the
-second program. With them the bound for m′ = 601 is 1.4451348697459. Its intervals are not in this repository.
+second program. With them the bound for m′ = 601 is 1.4451348697459. Its intervals are `checks/kg3-enclosure-3.csv`.
+
+A fourth program, written after the first publication, recomputed the 601 coefficients with every numerical step
+in ball arithmetic (128 bits, outward rounding): nothing in it uses the rounding analysis of section 5.4. It keeps
+the trapezoid rule, with the bound of Lemma 4 evaluated in balls. Its intervals (width below 3.3e-33) lie inside
+ours and give 1.4451348697189. A fifth computation enclosed c_1 and c_3 with a rigorous adaptive quadrature in
+longitude in place of the trapezoid rule; both intervals lie inside ours. The files, the authors' descriptions and
+the comparison of all of them are in `checks/`. All these programs use Lemma 3.
 
 ## 6. What is whose
 

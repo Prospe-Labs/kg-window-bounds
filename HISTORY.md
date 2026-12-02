@@ -1,7 +1,7 @@
 # History of this work
 
 The lab record of our work on upper bounds for the Grothendieck constants K_G(3) and K_G(4), from the first day to
-today, including what did not work. Dates and times are UTC, 2026.
+today, including what did not work and what we got wrong. Dates and times are UTC, 2026.
 
 Every number carries its status:
 
@@ -127,7 +127,8 @@ done in double precision with an a-priori error bound.
 |---|---|---|---|
 | by 23 Nov | 1.52615079 | sealed | ours: answers that depend on two of the four coordinates |
 | 30 Nov – 1 Dec | 1.5197443 | certified, three verifiers | the public mixture of the first test, with the window theorem |
-| 1 Dec | **1.5196642** | certified, three verifiers | ours: hemispheres of S³ whose equatorial sphere is waved |
+| 1 Dec | 1.5196642 | certified, three verifiers | ours: hemispheres of S³ whose equatorial sphere is waved (first model) |
+| 1 Dec | **1.5192663** | certified, three verifiers | the same construction, with the window cancelled up to degree 81 and a sharper kernel |
 
 For scale: the peer-reviewed upper bound is π/2 ≈ 1.5708 (Krivine, 1979), the best public number we know of is
 1.520662686665 (J. Butler's repository), and the best lower bound we know of is 1.48579.
@@ -143,8 +144,9 @@ analogue, on the sphere S³, of the waves used for K_G(3).
   the same amplitude at every frequency, almost everything sits in frequencies 3 and 5, and the dominant
   pattern is "the second side is the first with the sign of frequency 3 reversed". The analogue on S³: the
   boundary is χ = π/2 + q(ω), with q a combination of spherical harmonics of degree 3, 5 and 7 on the equatorial
-  2-sphere, and the second side has the sign of the degree-3 part reversed. Started that way, with the weights
-  from a linear programme and the polishing step used for K_G(3), cancelling the degrees up to 21 gave
+  2-sphere, and, as a starting point, the second side has the sign of the degree-3 part reversed. Started that
+  way, with the weights from a linear programme and the polishing step used for K_G(3), cancelling the degrees up
+  to 21 gave
   1/c₁ = 1.5212 at the start and 1.5196606 after polishing; cancelling up to 41 then gave 1.5191656. For that
   last step we had predicted 1.5197 to 1.5205: wrong on the good side, and for the same reason as in K_G(3)
   (cancelling the window also raises the dipole).
@@ -153,11 +155,43 @@ analogue, on the sphere S³, of the waves used for K_G(3).
 - **Rigour.** The method of the K_G(3) verifier does not carry over as it is: the averages are now over a
   2-sphere, not a circle. Three programs were written for it, by three authors without sight of each other's
   code or numbers (see `README.md`). All 161 triples of intervals intersect.
-  **K_G(4) ≤ 1.5196642, certified.** The proof is `d4/PROOF-d4.md`.
+  **K_G(4) ≤ 1.5196642, certified.** (`d4/` now holds the second model, below; the files of this first one
+  are in the earlier commits of the repository.)
 - The verifiers also caught two errors of ours, neither of them part of the certificate: a wrong figure for
   the largest |q| in the request we sent them (0.975 instead of 0.483; it came from pairs of zero weight in a
   working file), and floating-point values that were wrong by up to 8.5e-10 at degrees 251 to 321 (too few
   quadrature nodes).
+- **Cancelling more of the window, and a sharper kernel.** For the first model the window (degrees 43 to 321)
+  cost nearly as much as the kernel. A second model, with harmonics of degree 9 added to the boundary and the degrees
+  up to 81 cancelled, has 1/c₁ = 1.5191131. What limits it is the kernel, so, as for K_G(3), the kernel was
+  sharpened: the coefficients were enclosed up to degree 561 and the degrees above 321 turned out small without
+  having been asked for (they sum to 1.1e-6). With m′ = 281: **K_G(4) ≤ 1.5192663, certified** (three verifiers,
+  two of them written blind; all 281 triples of intervals intersect). We had predicted 1.51925 to 1.51929 before
+  the rigorous run.
+- **A description of ours that was misleading.** The first version of this page described the construction as
+  "the second side has the sign of the degree-3 part reversed", without saying that this was only the starting
+  point. It is not what the optimiser ends with. All three verifiers measured the
+  final models: in five of the eight pairs the parts of degree 3 and 7 are reversed and the part of degree 5 is
+  kept; in the other three every degree is reversed, in one of them exactly. We do not have an explanation. A
+  linear "each side is the best response to the other" argument would give the same signs in every pair, and the
+  two signs seen at degree 5 rule it out.
+
+## After the first publication (1 December)
+
+- The K_G(3) and K_G(4) bounds were published on 1 December. One formula of the K_G(4) proof did not render on
+  the page (a macro the site refuses) and was rewritten the same day; a count of the mathematics tags in the page
+  source had not caught it, opening the page did.
+- **An outside review, and what it led to.** We asked another AI system, with no part in the work, to attack the
+  publication. It confirmed the final arithmetic and named the weak spot: the three K_G(3) verifiers share the
+  trapezoid rule in longitude, and parts of them are binary64 with rounding bounds derived by hand. Its own
+  attempt to rerun the verifier was cut short by its environment, so it is not a further verifier.
+- In answer, a fourth program redid the 601 coefficients of the K_G(3) model in ball arithmetic, with no
+  hand-derived rounding bound (18 minutes): all its intervals lie inside ours; our hand-derived bounds were
+  pessimistic by a factor of about 4000. It kept the trapezoid rule. A fifth computation then enclosed c₁ and c₃
+  with a rigorous adaptive quadrature instead: both intervals lie inside ours. It covers those two coefficients
+  only. What all programs still share is the set of harmonic identities; that is for a reader.
+- The same review asked for the intervals of the third verifier, which the first publication mentioned but did
+  not include. They are now in `checks/`, for both constants, with a script that compares every enclosure.
 
 ## Lower bounds
 
